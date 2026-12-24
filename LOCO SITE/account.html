@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account | NAL</title>
+    <link rel="stylesheet" href="account.css" />
+  </head>
+  <body>
+    <header class="account-header">
+      <a href="index.html" class="logo">NAL<span>.</span></a>
+      <a href="shop.html" class="back-link">Continue shopping</a>
+    </header>
+
+    <main class="account-container">
+      <section class="account-intro">
+        <p class="eyebrow">NAL — NOTAM A LIFESTYLE</p>
+        <h1>
+          Your account.<br />
+          Your experience.
+        </h1>
+        <p>Sign in to manage your account and stay connected with NAL.</p>
+      </section>
+
+      <section class="account-card" id="authCard">
+        <div class="tabs">
+          <button class="tab active" id="signInTab" type="button">
+            Sign In
+          </button>
+          <button class="tab" id="registerTab" type="button">
+            Create Account
+          </button>
+        </div>
+
+        <form id="signInForm">
+          <h2>Welcome back.</h2>
+          <p class="form-subtitle">Enter your details to continue.</p>
+
+          <label for="loginEmail">Email address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="you@example.com"
+            required
+          />
+
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+          />
+
+          <button class="submit-btn" type="submit">Sign In</button>
+          <p class="form-message" id="loginMessage"></p>
+
+          <p class="switch-text">
+            New to NAL?
+            <button type="button" class="text-button" id="goRegister">
+              Create an account
+            </button>
+          </p>
+        </form>
+
+        <form id="registerForm" hidden>
+          <h2>Create your account.</h2>
+          <p class="form-subtitle">Join the NAL community.</p>
+
+          <label for="fullName">Full name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Your full name"
+            required
+          />
+
+          <label for="registerEmail">Email address</label>
+          <input
+            type="email"
+            id="registerEmail"
+            placeholder="you@example.com"
+            required
+          />
+
+          <label for="phoneNumber">Phone number</label>
+          <input
+            type="tel"
+            id="phoneNumber"
+            placeholder="Your phone number"
+            required
+          />
+
+          <label for="registerPassword">Password</label>
+          <input
+            type="password"
+            id="registerPassword"
+            placeholder="At least 8 characters"
+            minlength="8"
+            required
+          />
+
+          <button class="submit-btn" type="submit">Create Account</button>
+          <p class="form-message" id="registerMessage"></p>
+
+          <p class="switch-text">
+            Already have an account?
+            <button type="button" class="text-button" id="goSignIn">
+              Sign in
+            </button>
+          </p>
+        </form>
+      </section>
+
+      <section class="account-card account-profile" id="profileCard" hidden>
+        <p class="eyebrow">MY NAL ACCOUNT</p>
+        <h2>Welcome, <span id="profileName"></span>.</h2>
+        <p class="profile-description">You're signed in to your NAL account.</p>
+
+        <div class="profile-details">
+          <div>
+            <span>Full name</span>
+            <strong id="profileFullName"></strong>
+          </div>
+          <div>
+            <span>Email address</span>
+            <strong id="profileEmail"></strong>
+          </div>
+          <div>
+            <span>Phone number</span>
+            <strong id="profilePhone"></strong>
+          </div>
+        </div>
+
+        <button class="submit-btn logout-btn" id="logoutBtn" type="button">
+          Sign Out
+        </button>
+      </section>
+    </main>
+
+    <footer class="account-footer">
+      <p>© 2026 NAL. NOTAM A LIFESTYLE.</p>
+    </footer>
+
+    <script src="account.js"></script>
+  </body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>NAL Admin | Products</title>
+
+    <script src="auth.js"></script>
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../images/nal-logo.jpg" alt="NAL Logo" />
+          
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-section-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="products.html"
+            class="sidebar-link active"
+            aria-current="page"
+          >
+            <i data-lucide="package"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="customers.html" class="sidebar-link">
+            <i data-lucide="users"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="broadcast.html" class="sidebar-link">
+            <i data-lucide="mail"></i>
+            <span>Broadcast Emails</span>
+          </a>
+
+          <a href="analytics.html" class="sidebar-link">
+            <i data-lucide="chart-no-axes-combined"></i>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <p class="sidebar-section-label preferences-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav">
+          <a href="settings.html" class="sidebar-link">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-admin-info">
+            <div class="sidebar-avatar">A</div>
+            <div>
+              <strong>Administrator</strong>
+              <span>Store Owner</span>
+            </div>
+          </div>
+
+          <button class="sidebar-logout" onclick="adminLogout()">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="admin-main">
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+          <div class="topbar-left">
+            <button
+              class="admin-menu-toggle"
+              id="menuToggle"
+              aria-label="Open menu"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+
+            <div>
+              <p class="admin-overline">NAL ADMINISTRATION</p>
+              <h2>Products</h2>
+            </div>
+          </div>
+
+          <div class="admin-user">
+            <div class="sidebar-avatar">A</div>
+            <div>
+              <strong>Admin</strong>
+              <span>Administrator</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- PRODUCT MANAGEMENT -->
+        <section class="dashboard-body">
+          <div class="page-heading">
+            <div>
+              <p class="dashboard-eyebrow">STORE INVENTORY</p>
+              <h1>Product Management</h1>
+              <p>Manage your collections, products and inventory.</p>
+            </div>
+
+            <button class="primary-button" id="addProductBtn">
+              <i data-lucide="plus"></i>
+              Add Product
+            </button>
+          </div>
+
+          <!-- PRODUCT STATISTICS -->
+          <div class="stats-grid product-stats">
+            <div class="stat-card">
+              <div class="stat-top">
+                <span>Total Products</span>
+                <div class="stat-icon">
+                  <i data-lucide="package"></i>
+                </div>
+              </div>
+              <h2 id="totalProducts">0</h2>
+              <p class="stat-description">All store products</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <span>Statements</span>
+                <div class="stat-icon">
+                  <i data-lucide="shirt"></i>
+                </div>
+              </div>
+              <h2 id="statementCount">0</h2>
+              <p class="stat-description">Statement collection</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <span>Casual Wear</span>
+                <div class="stat-icon">
+                  <i data-lucide="shopping-bag"></i>
+                </div>
+              </div>
+              <h2 id="casualCount">0</h2>
+              <p class="stat-description">Casual collection</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <span>Active & Sport</span>
+                <div class="stat-icon">
+                  <i data-lucide="activity"></i>
+                </div>
+              </div>
+              <h2 id="otherCount">0</h2>
+              <p class="stat-description">Active and sport collections</p>
+            </div>
+          </div>
+
+          <!-- PRODUCT INVENTORY -->
+          <div class="panel inventory-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Product Inventory</h3>
+                <p>Manage all products currently listed in your store.</p>
+              </div>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="inventory-toolbar">
+              <div class="search-box">
+                <i data-lucide="search"></i>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search products..."
+                />
+              </div>
+
+              <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="statements">Statements</option>
+                <option value="casual">Casual Wear</option>
+                <option value="active">Active Wear</option>
+                <option value="sport">Sport Wear</option>
+              </select>
+            </div>
+
+            <!-- INVENTORY TABLE -->
+            <div class="table-container">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>PRODUCT</th>
+                    <th>PRODUCT ID</th>
+                    <th>CATEGORY</th>
+                    <th>PRICE</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+
+                <tbody id="productTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="empty-products" id="emptyProducts" hidden>
+              <i data-lucide="package-open"></i>
+              <h3>No products found</h3>
+              <p>Try another search or add a new product.</p>
+            </div>
+          </div>
+
+          <footer class="admin-footer">
+            © 2026 NOTAM A LIFESTYLE. All rights reserved.
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <!-- ADD / EDIT PRODUCT MODAL -->
+    <div class="modal-overlay" id="productModal">
+      <div class="product-modal">
+        <div class="modal-header">
+          <div>
+            <p class="dashboard-eyebrow">PRODUCT INVENTORY</p>
+            <h2 id="modalTitle">Add New Product</h2>
+            <p>Enter the details of your product below.</p>
+          </div>
+
+          <button class="close-modal" id="closeModal" aria-label="Close modal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="productForm">
+          <input type="hidden" id="editingId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="productName">Product Name</label>
+              <input
+                type="text"
+                id="productName"
+                placeholder="Enter product name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productId">Product ID</label>
+              <input
+                type="number"
+                id="productId"
+                placeholder="e.g. 7"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Category</label>
+              <select id="productCategory" required>
+                <option value="">Select category</option>
+                <option value="statements">Statements</option>
+                <option value="casual">Casual Wear</option>
+                <option value="active">Active Wear</option>
+                <option value="sport">Sport Wear</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productPrice">Price (₦)</label>
+              <input
+                type="number"
+                id="productPrice"
+                placeholder="25000"
+                min="0"
+                required
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="productImage">Product Image Path</label>
+              <input
+                type="text"
+                id="productImage"
+                placeholder="../images/product.jpeg"
+                required
+              />
+              <small>
+                Enter the path to an image already in your images folder.
+              </small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="productDescription">Description</label>
+              <textarea
+                id="productDescription"
+                placeholder="Describe this product..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="productSizes">Available Sizes</label>
+              <input
+                type="text"
+                id="productSizes"
+                placeholder="S, M, L, XL"
+                required
+              />
+              <small>Separate sizes with commas.</small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="productStatus">Product Status</label>
+              <select id="productStatus">
+                <option value="Active">Active</option>
+                <option value="Draft">Draft</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-button" id="cancelModal">
+              Cancel
+            </button>
+
+            <button type="submit" class="primary-button">
+              <i data-lucide="save"></i>
+              Save Product
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="products.js"></script>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop | NOTAM A LIFESTYLE</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/nal-logo.jpg" alt="NOTAM A LIFESTYLE logo" />
+      </a>
+
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="manifesto.html">The NOTAM Manifesto</a>
+        <a href="contact.html">Contact</a>
+        <a href="checkout.html">Proceed to Checkout</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">THE CATALOG</p>
+        <h1>THE DROPS</h1>
+        <p>Find the pieces that fit your lifestyle.</p>
+      </section>
+
+      <!-- REGULAR PRODUCT CATALOGUE -->
+      <section class="section shop-section">
+        <div class="filters" aria-label="Product categories">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="statements">Statements</button>
+          <button class="filter" data-filter="active">Active wears</button>
+          <button class="filter" data-filter="sport">Sport wears</button>
+          <button class="filter" data-filter="casual">Casual wears</button>
+        </div>
+
+        <div class="product-grid" id="shop-products"></div>
+      </section>
+
+      <!-- BESPOKE BY NAL -->
+      <section class="bespoke-section">
+        <!-- THREE-IMAGE CAROUSEL -->
+        <div class="bespoke-carousel">
+          <div class="bespoke-slides">
+            <div class="bespoke-slide active">
+              <img
+                src="images/bespoke1.jpeg"
+                alt="NAL bespoke custom design 1"
+              />
+            </div>
+
+            <div class="bespoke-slide">
+              <img
+                src="images/bespoke2.jpeg"
+                alt="NAL bespoke custom design 2"
+              />
+            </div>
+
+            <div class="bespoke-slide">
+              <img
+                src="images/bespoke3.jpeg"
+                alt="NAL bespoke custom design 3"
+              />
+            </div>
+          </div>
+
+          <!-- NAVIGATION ARROWS -->
+          <button
+            class="bespoke-arrow prev"
+            aria-label="Previous image"
+            type="button"
+          >
+            &#10094;
+          </button>
+
+          <button
+            class="bespoke-arrow next"
+            aria-label="Next image"
+            type="button"
+          >
+            &#10095;
+          </button>
+
+          <!-- IMAGE INDICATORS -->
+          <div class="bespoke-dots">
+            <button
+              class="bespoke-dot active"
+              aria-label="Show image 1"
+              type="button"
+            ></button>
+
+            <button
+              class="bespoke-dot"
+              aria-label="Show image 2"
+              type="button"
+            ></button>
+
+            <button
+              class="bespoke-dot"
+              aria-label="Show image 3"
+              type="button"
+            ></button>
+          </div>
+        </div>
+
+        <!-- BESPOKE DESCRIPTION -->
+        <div class="bespoke-content">
+          <p class="eyebrow">THE NAL ATELIER · CUSTOM CREATIONS</p>
+
+          <h2>BESPOKE<br />BY NAL.</h2>
+
+          <h3>Made for you. Defined by you.</h3>
+
+          <p class="bespoke-description">
+            Not every piece has to come off a rack. Some are created around you,
+            your taste and your vision. From perfectly tailored suits to
+            personally envisioned outfits, we bring your ideas to life through
+            custom craftsmanship and attention to detail.
+          </p>
+
+          <div class="bespoke-services">
+            <span>Custom Suits</span>
+            <span>Shirts & Trousers</span>
+            <span>Special Occasion Pieces</span>
+            <span>Personalised Designs</span>
+          </div>
+
+          <p class="bespoke-tagline">YOUR VISION. OUR CRAFTSMANSHIP.</p>
+
+          <div class="bespoke-actions">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=notamalifestyle@gmail.com&su=Bespoke%20Enquiry%20-%20NAL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bespoke-btn"
+            >
+              REQUEST A CUSTOM PIECE →
+            </a>
+          </div>
+
+          <p class="bespoke-note">
+            Every bespoke request begins with a personal conversation.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 NOTAM A LIFESTYLE</p>
+      <p>A lifestyle brand.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

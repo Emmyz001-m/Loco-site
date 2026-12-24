@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NOTAM A LIFESTYLE — bridging the gap between corporate and casual dressing."
+    />
+    <title>NOTAM A LIFESTYLE | Welcome to the Club</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="images/nal-logo.jpg" alt="NOTAM A LIFESTYLE logo" />
+      </a>
+
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+
+      <nav class="nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="manifesto.html">The NOTAM Manifesto</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html" class="nav-account">Sign In</a>
+        <a href="checkout.html" class="cart-link">
+          Cart <span id="cart-count">0</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <p class="eyebrow">NOTAM A LIFESTYLE</p>
+          <h1>WELCOME<br />TO THE CLUB</h1>
+          <p>Bridging the gap between corporate and casual dressing.</p>
+
+          <div class="hero-actions">
+            <a href="shop.html" class="btn btn-dark">Explore the Drops</a>
+            <a href="manifesto.html" class="btn btn-light">About the Club</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLLECTION CATEGORIES -->
+      <section class="section categories">
+        <div class="section-heading">
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Dress the life you already live.</h2>
+        </div>
+
+        <div class="category-grid">
+          <a class="category-card" href="shop.html?category=statements">
+            <div class="category-image image-statements"></div>
+            <div class="category-copy">
+              <span>01</span>
+              <h3>THE STATEMENTS</h3>
+              <p>
+                Bold apparel, outerwear, and distinct wearable pieces crafted
+                for presence.
+              </p>
+              <strong>Shop Statements →</strong>
+            </div>
+          </a>
+
+          <a class="category-card" href="shop.html?category=active">
+            <div class="category-image image-active"></div>
+            <div class="category-copy">
+              <span>02</span>
+              <h3>ACTIVE WEARS</h3>
+              <p>
+                Mindful sets and flexible essentials engineered for yoga,
+                recovery, and daily flow.
+              </p>
+              <strong>Shop Active →</strong>
+            </div>
+          </a>
+
+          <a class="category-card" href="shop.html?category=sport">
+            <div class="category-image image-sport"></div>
+            <div class="category-copy">
+              <span>03</span>
+              <h3>SPORT WEARS</h3>
+              <p>
+                Technical performance gear and bold training silhouettes built
+                for power and speed.
+              </p>
+              <strong>Shop Sport →</strong>
+            </div>
+          </a>
+
+          <a class="category-card" href="shop.html?category=casual">
+            <div class="category-image image-casual"></div>
+            <div class="category-copy">
+              <span>04</span>
+              <h3>CASUAL WEAR</h3>
+              <p>
+                Premium round-neck tees and elevated everyday essentials
+                designed for effortless comfort.
+              </p>
+              <strong>Shop Essentials →</strong>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS -->
+      <section class="section featured">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">FEATURED DROPS</p>
+            <h2>Pieces worth making yours.</h2>
+          </div>
+
+          <a href="shop.html" class="text-link">View all pieces →</a>
+        </div>
+
+        <div class="product-grid" id="featured-products"></div>
+      </section>
+
+      <!-- BESPOKE BY NAL -->
+      <section class="bespoke-section">
+        <div class="bespoke-carousel">
+          <div class="bespoke-slides">
+            <div class="bespoke-slide active">
+              <img
+                src="images/bespoke1.jpeg"
+                alt="NAL bespoke custom design 1"
+              />
+            </div>
+
+            <div class="bespoke-slide">
+              <img
+                src="images/bespoke2.jpeg"
+                alt="NAL bespoke custom design 2"
+              />
+            </div>
+
+            <div class="bespoke-slide">
+              <img
+                src="images/bespoke3.jpeg"
+                alt="NAL bespoke custom design 3"
+              />
+            </div>
+          </div>
+
+          <button
+            class="bespoke-arrow prev"
+            aria-label="Previous image"
+            type="button"
+          >
+            &#10094;
+          </button>
+
+          <button
+            class="bespoke-arrow next"
+            aria-label="Next image"
+            type="button"
+          >
+            &#10095;
+          </button>
+
+          <div class="bespoke-dots">
+            <button
+              class="bespoke-dot active"
+              aria-label="Show image 1"
+              type="button"
+            ></button>
+
+            <button
+              class="bespoke-dot"
+              aria-label="Show image 2"
+              type="button"
+            ></button>
+
+            <button
+              class="bespoke-dot"
+              aria-label="Show image 3"
+              type="button"
+            ></button>
+          </div>
+        </div>
+
+        <div class="bespoke-content">
+          <p class="eyebrow">THE NAL ATELIER · CUSTOM CREATIONS</p>
+
+          <h2>BESPOKE<br />BY NAL.</h2>
+
+          <h3>Made for you. Defined by you.</h3>
+
+          <p class="bespoke-description">
+            Not every piece has to come off a rack. Some are created around you,
+            your taste and your vision. From perfectly tailored suits to
+            personally envisioned outfits, we bring your ideas to life through
+            custom craftsmanship and attention to detail.
+          </p>
+
+          <div class="bespoke-services">
+            <span>Custom Suits</span>
+            <span>Shirts & Trousers</span>
+            <span>Special Occasion Pieces</span>
+            <span>Personalised Designs</span>
+          </div>
+
+          <p class="bespoke-tagline">YOUR VISION. OUR CRAFTSMANSHIP.</p>
+
+          <div class="bespoke-actions">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=notamalifestyle@gmail.com&su=Bespoke%20Enquiry%20-%20NAL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bespoke-btn"
+            >
+              REQUEST A CUSTOM PIECE →
+            </a>
+          </div>
+
+          <p class="bespoke-note">
+            Every bespoke request begins with a personal conversation.
+          </p>
+        </div>
+      </section>
+
+      <!-- THE NOTAM MANTRA -->
+      <section class="mantra">
+        <div>
+          <p class="eyebrow">THE NOTAM MANTRA</p>
+          <h2>“We give you the look, you give it the meaning.”</h2>
+        </div>
+
+        <p>
+          NOTAM A LIFESTYLE is the bridge between corporate and casual dressing,
+          because each piece is only a physical extension of who you already
+          are.
+        </p>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="newsletter">
+        <p class="eyebrow">PRIVATE ACCESS</p>
+        <h2>Stay Notified.</h2>
+
+        <p>
+          Sign up for private access to limited small-batch drops and weekly
+          wellness insights.
+        </p>
+
+        <form id="newsletter-form">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Join →</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>
+        <img src="images/nal-logo.jpg" alt="NAL logo" class="footer-logo" />
+        <p>A lifestyle brand.</p>
+      </div>
+
+      <div>
+        <p>© 2026 NOTAM A LIFESTYLE</p>
+        <p>All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

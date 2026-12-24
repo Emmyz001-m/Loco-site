@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Broadcast Emails | NAL Admin</title>
+    <script src="auth.js"></script>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <a href="../index.html">
+            <img src="../images/nal-logo.jpg" alt="NOTAM A LIFESTYLE Logo" />
+          </a>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <rect x="3" y="3" width="8" height="8" rx="1" />
+              <rect x="13" y="3" width="8" height="5" rx="1" />
+              <rect x="13" y="10" width="8" height="11" rx="1" />
+              <rect x="3" y="13" width="8" height="8" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" class="sidebar-link">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z" />
+              <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+            </svg>
+            <span>Products</span>
+          </a>
+
+          <a href="customers.html" class="sidebar-link">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2.5 20c0-3.5 2.7-6 6.5-6s6.5 2.5 6.5 6" />
+              <path
+                d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14c2.7.5 4.5 2.6 4.5 5.5"
+              />
+            </svg>
+            <span>Customers</span>
+          </a>
+
+          <a
+            href="broadcast.html"
+            class="sidebar-link active"
+            aria-current="page"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>Broadcast Emails</span>
+            <span class="sidebar-indicator"></span>
+          </a>
+
+          <p class="sidebar-label sidebar-label-spaced">MANAGEMENT</p>
+
+          <a href="analytics.html" class="sidebar-link">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M4 19V5M4 19h17" />
+              <path d="m7 15 4-4 3 2 6-7" />
+            </svg>
+            <span>Analytics</span>
+          </a>
+
+          <a href="settings.html" class="sidebar-link">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V4a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2.9z"
+              />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-divider"></div>
+
+          <div class="sidebar-admin-info">
+            <div class="sidebar-admin-avatar">N</div>
+            <div>
+              <strong>NAL Admin</strong>
+              <span>Administrator</span>
+            </div>
+          </div>
+
+          <button class="sidebar-logout" onclick="adminLogout()">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M10 17l5-5-5-5M15 12H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <p class="admin-overline">NAL ADMINISTRATION / COMMUNICATION</p>
+            <h1>Broadcast Emails</h1>
+          </div>
+
+          <div class="admin-user">
+            <span class="admin-user-avatar">N</span>
+            <div>
+              <strong>NAL Admin</strong>
+              <small>Administrator</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="broadcast-intro">
+          <div>
+            <h2>Speak to your community.</h2>
+            <p>
+              Prepare announcements, new drops and updates for your customers.
+            </p>
+          </div>
+        </section>
+
+        <section class="broadcast-layout">
+          <div class="broadcast-form-panel">
+            <div class="panel-heading">
+              <h2>Compose message</h2>
+              <p>Create your email announcement below.</p>
+            </div>
+
+            <form id="broadcastForm">
+              <label for="emailSubject">Email subject</label>
+              <input
+                type="text"
+                id="emailSubject"
+                placeholder="e.g. Introducing our latest collection"
+                required
+              />
+
+              <label>Recipients</label>
+
+              <div class="recipient-options">
+                <label class="recipient-option">
+                  <input
+                    type="radio"
+                    name="recipientType"
+                    value="all"
+                    checked
+                  />
+                  All customers
+                </label>
+
+                <label class="recipient-option">
+                  <input type="radio" name="recipientType" value="active" />
+                  Active customers
+                </label>
+
+                <label class="recipient-option">
+                  <input type="radio" name="recipientType" value="selected" />
+                  Select customers
+                </label>
+              </div>
+
+              <div id="customerSelection" hidden>
+                <p class="selection-heading">Choose individual customers</p>
+                <div id="customerCheckboxes"></div>
+              </div>
+
+              <label for="emailMessage">Email message</label>
+              <textarea
+                id="emailMessage"
+                rows="9"
+                placeholder="Write your announcement here..."
+                required
+              ></textarea>
+
+              <div class="broadcast-actions">
+                <button type="button" class="preview-btn" id="previewEmail">
+                  Preview Email
+                </button>
+                <button type="submit" class="save-broadcast-btn">
+                  Save Broadcast
+                </button>
+              </div>
+
+              <p id="broadcastFeedback" role="status"></p>
+            </form>
+          </div>
+
+          <aside class="broadcast-side">
+            <div class="recipient-summary">
+              <p class="side-label">RECIPIENT SUMMARY</p>
+              <h2 id="recipientCount">0</h2>
+              <p>Customers selected</p>
+              <div id="recipientSummaryText">Loading customer list...</div>
+            </div>
+
+            <div class="broadcast-history">
+              <h3>Recent broadcasts</h3>
+              <div id="broadcastHistory">
+                <p>No broadcasts saved yet.</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="email-preview-overlay" id="previewOverlay" hidden>
+      <div class="email-preview-modal">
+        <button type="button" id="closePreview" class="close-preview">×</button>
+        <p class="side-label">EMAIL PREVIEW</p>
+        <h2 id="previewSubject">Email subject</h2>
+        <p class="preview-to" id="previewRecipients"></p>
+        <div id="previewBody"></div>
+      </div>
+    </div>
+
+    <script src="broadcast.js"></script>
+  </body>
+</html>
