@@ -1,0 +1,13 @@
+export type Role = 'CUSTOMER' | 'ADMIN'
+export type User = { id: string; email: string; name: string; phone?: string | null; role: Role; avatarUrl?: string | null; emailVerified?: boolean }
+export type Category = { id: string; name: string; slug: string; kind: 'PRODUCTS' | 'BESPOKE'; position: number; isSystem?: boolean }
+export type ProductImage = { id: string; url: string; altText: string | null; position: number; source: 'UPLOAD' | 'EXTERNAL' }
+export type Variant = { id: string; sku: string; size: string | null; color: string | null; priceKobo: number; inStock: boolean; stock?: number }
+export type Product = { id: string; name: string; slug: string; description: string | null; variationTheme?: string; isActive: boolean; category?: Category; categoryId: string; images: ProductImage[]; variants: Variant[] }
+export type ProductPage = { items: Product[]; total: number }
+export type Address = { id: string; label: string; recipientName: string; phone: string; addressLine1: string; addressLine2?: string | null; city: string; state: string; postalCode?: string | null; country: string; isDefault: boolean }
+export type OrderItem = { id: string; nameSnapshot: string; unitKobo: number; quantity: number; variantId?: string | null }
+export type PaymentProof = { id: string; url: string; status: 'PENDING' | 'APPROVED' | 'REJECTED'; rejectionReason?: string | null; createdAt: string }
+export type Order = { id: string; orderNumber: string; status: 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED'; paymentVerified: boolean; paymentMethod?: string; totalKobo: number; items: OrderItem[]; paymentProofs?: PaymentProof[]; createdAt: string; bankTransfer?: Record<string, string>; paymentInstructions?: Record<string, string>; whatsappConfirmationText?: string; whatsappUrl?: string }
+export type Customer = { id: string; name: string; email: string; phone?: string | null; emailVerified: boolean; orderCount: number; activityStatus: 'ACTIVE' | 'INACTIVE'; createdAt: string }
+export type Broadcast = { id: string; subject: string; message: string; audience: 'ALL' | 'ACTIVE' | 'SELECTED'; status: 'DRAFT' | 'QUEUED' | 'SENDING' | 'SENT' | 'FAILED'; recipientCount: number; sentCount: number; failedCount: number; createdAt: string }
