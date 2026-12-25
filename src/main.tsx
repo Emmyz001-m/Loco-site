@@ -1,8 +1,13 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App'
-import { AppProvider } from './provider'
-import './index.css'
-const root = document.getElementById('root')
-if (!root) throw new Error('Root element not found')
-createRoot(root).render(<StrictMode><AppProvider><App /></AppProvider></StrictMode>)
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import { AppProvider } from "./provider";
+const root = document.getElementById("root");
+if (!root) throw new Error("Root element not found");
+createRoot(root).render(
+  <StrictMode>
+    <AppProvider>
+      <App />
+    </AppProvider>
+  </StrictMode>,
+);

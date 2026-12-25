@@ -1,0 +1,63 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #202b3c;
+  background: #f4f6fa;
+}
+
+.login-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.login-brand {
+  background: #17243a;
+  color: white;
+  padding: 65px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-logo {
+  color: white;
+  text-decoration: none;
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.brand-logo span { color: #8fa9ff; }
+.brand-label { font-size: 10px; letter-spacing: 4px; color: #aebbd0; margin-top: 10px; }
+.login-brand h1 { font-size: clamp(35px, 4vw, 58px); line-height: 1.12; margin-top: 85px; letter-spacing: -2px; }
+.brand-description { color: #bdc7d7; line-height: 1.8; margin-top: 20px; max-width: 350px; }
+.back-link { color: #bdc7d7; text-decoration: none; font-size: 13px; margin-top: 65px; }
+.login-panel { display: grid; place-items: center; padding: 30px; }
+.login-card { width: min(420px, 100%); background: white; padding: 42px; border: 1px solid #e9edf3; box-shadow: 0 15px 45px rgba(20, 35, 60, 0.05); }
+.login-card .eyebrow { color: #4169e1; font-size: 10px; letter-spacing: 3px; font-weight: bold; margin-bottom: 18px; }
+.login-card h2 { font-size: 30px; margin-bottom: 9px; }
+.login-subtitle { color: #8993a4; font-size: 13px; margin-bottom: 32px; }
+.login-card label { display: block; font-size: 12px; font-weight: bold; margin: 20px 0 9px; }
+.login-card input { width: 100%; padding: 15px; border: 1px solid #dfe4ec; outline: none; font-size: 13px; }
+.login-card input:focus { border-color: #4169e1; }
+.login-card button { width: 100%; padding: 16px; border: none; background: #17243a; color: white; margin-top: 28px; cursor: pointer; font-size: 13px; }
+.login-card button:hover { background: #4169e1; }
+#loginMessage { font-size: 12px; color: #b42318; margin-top: 15px; line-height: 1.5; }
+.login-footnote { text-align: center; color: #a0a8b5; font-size: 9px; letter-spacing: 1.5px; margin-top: 35px; }
+
+@media (max-width: 750px) {
+  .login-layout { grid-template-columns: 1fr; }
+  .login-brand { padding: 35px 8%; }
+  .login-brand h1 { font-size: 35px; margin-top: 40px; }
+  .back-link { margin-top: 30px; }
+  .login-panel { padding: 35px 20px; }
+  .login-card { padding: 30px 23px; }
+}
+
+.moduleAnchor {}
