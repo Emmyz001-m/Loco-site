@@ -11,6 +11,9 @@ export function SiteLayout() {
   const count = useAppSelector((state) =>
     state.cart.reduce((sum, item) => sum + item.quantity, 0),
   );
+  const total = useAppSelector((state) =>
+    state.cart.reduce((sum, item) => sum + item.priceKobo * item.quantity, 0),
+  );
   const user = useAppSelector((state) => state.auth.user);
   const showCartCount = location.pathname !== "/";
   return (
@@ -41,6 +44,11 @@ export function SiteLayout() {
         </nav>
       </header>
       <Outlet />
+      <Link className="floating-cart" to="/checkout">
+        <span className="floating-cart-icon">🛍</span>
+        <span className="floating-cart-details"><strong>YOUR CART</strong><small>{count} items · ₦{(total / 100).toLocaleString('en-NG', { maximumFractionDigits: 0 })}</small></span>
+        <span className="floating-cart-arrow">→</span>
+      </Link>
     </>
   );
 }
