@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { authApi } from "../lib/api/auth";
 import { useAppDispatch } from "../lib/stores/hooks";
@@ -44,7 +44,8 @@ export function AdminLogin() {
 }
 
 export function VerifyEmail() {
-  const navigate = useNavigate(); const token = new URLSearchParams(window.location.search).get("token"); const [message, setMessage] = useState("Verifying…");
-  useEffect(() => { if (!token) { setMessage("Verification token missing."); return; } authApi.verifyEmail(token).then(() => setMessage("Email verified. You can now sign in.")).catch(() => setMessage("This verification link is invalid or expired.")); }, [token]);
-  return <main className={`account-scope ${accountStyles.moduleAnchor}`}><div className="account-container"><section className="account-card"><h2>{message}</h2><button className="submit-btn" onClick={() => navigate("/login")}>Continue to sign in</button></section></div></main>;
+  const navigate = useNavigate(); const [email, setEmail] = useState(""); const [otp, setOtp] = useState(""); const [message, setMessage] = useState(""); const [resending, setResending] = useState(false);
+  const submit = async (event: FormEvent) => { event.preventDefault(); setMessage(""); try { await authApi.verifyEmail({ email, otp }); setMessage("Email verified. You can now sign in."); } catch (err) { setMessage(err instanceof Error ? err.message : "This code is invalid or expired."); } };
+  const resend = async () => { setResending(true); setMessage(""); try { await authApi.resendVerification(email); setMessage("A new verification code has been sent."); } catch (err) { setMessage(err instanceof Error ? err.message : "Unable to resend the code."); } finally { setResending(false); } };
+  return <main className={`account-scope ${accountStyles.moduleAnchor}`}><div className="account-container"><section className="account-intro"><p className="eyebrow">NAL — EMAIL VERIFICATION</p><h1>One last step.<br />Welcome to NAL.</h1><p>Enter the six-digit code sent to your email address.</p></section><section className="account-card"><form onSubmit={submit}><h2>Verify your email.</h2><p className="form-subtitle">Your code expires after 10 minutes.</p><label htmlFor="verificationEmail">Email address</label><input id="verificationEmail" type="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required /><label htmlFor="verificationOtp">Verification code</label><input id="verificationOtp" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} placeholder="six-digit code" value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))} required /><button className="submit-btn" type="submit">Verify Email</button>{message && <p className="form-message" role="alert">{message}</p>}<p className="switch-text"><button className="text-button" type="button" onClick={resend} disabled={resending || !email}>{resending ? "Sending…" : "Resend code"}</button> · <button className="text-button" type="button" onClick={() => navigate("/login")}>Continue to sign in</button></p></form></section></div></main>;
 }

@@ -1,4 +1,12 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { useAppSelector } from '../lib/stores/hooks'
-import type { Role } from '../lib/api/types'
-export function RequireAuth({ role }: { role?: Role }) { const { user, loading } = useAppSelector((state) => state.auth); const location = useLocation(); if (loading) return <p className="state-message">Loading…</p>; if (!user) return <Navigate to="/login" state={{ from: location.pathname }} replace />; if (role && user.role !== role) return <Navigate to="/" replace />; return <Outlet /> }
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAppSelector } from "../lib/stores/hooks";
+import type { Role } from "../lib/api/types";
+export function RequireAuth({ role }: { role?: Role }) {
+  const { user, loading } = useAppSelector((state) => state.auth);
+  const location = useLocation();
+  if (loading) return <p className="state-message">Loading…</p>;
+  if (!user)
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  if (role && user.role !== role) return <Navigate to="/" replace />;
+  return <Outlet />;
+}
