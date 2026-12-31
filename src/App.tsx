@@ -58,7 +58,7 @@ export default function App() {
           </Route>
         </Route>
         <Route path="/admin/login" element={<AdminLogin />} />
-        <Route element={<RequireAuth role="ADMIN" />}>
+        <Route element={<RequireAuth role="ADMIN" loginPath="/admin/login" />}>
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/products" element={<AdminProducts />} />

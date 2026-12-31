@@ -25,6 +25,28 @@ body {
   justify-content: center;
 }
 
+.admin-login-logo {
+  display: block;
+  width: 150px;
+  height: 62px;
+  margin-bottom: 28px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.admin-login-description {
+  color: #777;
+  line-height: 1.7;
+  max-width: 350px;
+}
+
+.admin-login-back-link {
+  display: inline-block;
+  margin-top: 32px;
+  color: #333;
+  font-size: 13px;
+}
+
 .brand-logo {
   color: white;
   text-decoration: none;

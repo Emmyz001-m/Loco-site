@@ -20,10 +20,7 @@ export function Login() {
       const user = await authApi.login({ email, password });
       dispatch(setUser(user));
       const requestedPath = (location.state as { from?: string })?.from;
-      const hasAdminRole = user.roles?.includes("ADMIN") || user.role === "ADMIN";
-      navigate(
-        requestedPath || (hasAdminRole ? "/admin" : "/account"),
-      );
+      navigate(requestedPath || "/account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in");
     }
@@ -205,56 +202,67 @@ export function AdminLogin() {
     }
   };
   return (
-    <main className={`login-layout ${loginStyles.moduleAnchor}`}>
-      <section className="login-brand">
-        <Link to="/" className="brand-logo">
-          NAL<span>.</span>
-        </Link>
-        <p className="brand-label">NOTAM A LIFESTYLE · ADMIN</p>
-        <h1>
-          Run the brand.
-          <br />
-          Shape the future.
-        </h1>
-        <p className="brand-description">
-          Manage your catalog, customers, orders, and broadcasts from one place.
-        </p>
-        <Link to="/" className="back-link">
-          ← Back to store
-        </Link>
-      </section>
-      <section className="login-panel">
-        <form className="login-card" onSubmit={submit}>
-          <p className="eyebrow">NAL ADMINISTRATION</p>
-          <h2>Welcome back.</h2>
-          <p className="login-subtitle">
-            Sign in to continue to your dashboard.
+    <main
+      className={`account-scope ${accountStyles.moduleAnchor} ${loginStyles.moduleAnchor}`}
+    >
+      <div className="account-container">
+        <section className="account-intro">
+          <Link to="/" aria-label="Back to store">
+            <img
+              className="admin-login-logo"
+              src="/images/nal-logo.jpg"
+              alt="NOTAM A LIFESTYLE"
+            />
+          </Link>
+          <h1>
+            Run the brand.
+            <br />
+            Shape the future.
+          </h1>
+          <p className="admin-login-description">
+            Manage your catalog, customers, orders, and broadcasts from one
+            place.
           </p>
-          <label htmlFor="adminEmail">Email address</label>
-          <input
-            id="adminEmail"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <label htmlFor="adminPassword">Password</label>
-          <input
-            id="adminPassword"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <button type="submit">Sign in</button>
-          {error && (
-            <p id="loginMessage" role="alert">
-              {error}
+          <Link to="/" className="admin-login-back-link">
+            ← Back to store
+          </Link>
+        </section>
+        <section className="account-card">
+          <form onSubmit={submit}>
+            <h2>Welcome back.</h2>
+            <p className="form-subtitle">
+              Sign in to continue to your dashboard.
             </p>
-          )}
-          <p className="login-footnote">AUTHORIZED PERSONNEL ONLY · NAL 2026</p>
-        </form>
-      </section>
+            <label htmlFor="adminEmail">Email address</label>
+            <input
+              id="adminEmail"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <label htmlFor="adminPassword">Password</label>
+            <input
+              id="adminPassword"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <button className="submit-btn" type="submit">
+              Sign In
+            </button>
+            {error && (
+              <p id="loginMessage" role="alert">
+                {error}
+              </p>
+            )}
+            <p className="login-footnote">AUTHORIZED PERSONNEL ONLY</p>
+          </form>
+        </section>
+      </div>
     </main>
   );
 }
