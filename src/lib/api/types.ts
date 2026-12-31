@@ -1,5 +1,5 @@
 export type Role = 'CUSTOMER' | 'ADMIN'
-export type User = { id: string; email: string; name: string; phone?: string | null; role: Role; avatarUrl?: string | null; emailVerified?: boolean }
+export type User = { id: string; email: string; name: string; phone?: string | null; role: Role; roles?: Role[]; avatarUrl?: string | null; emailVerified?: boolean }
 export type Category = { id: string; name: string; slug: string; kind: 'PRODUCTS' | 'BESPOKE'; position: number; isSystem?: boolean }
 export type ProductImage = { id: string; url: string; altText: string | null; position: number; source: 'UPLOAD' | 'EXTERNAL' }
 export type Variant = { id: string; sku: string; size: string | null; color: string | null; priceKobo: number; inStock: boolean; stock?: number }
