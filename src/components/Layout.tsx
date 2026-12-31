@@ -46,7 +46,15 @@ export function SiteLayout() {
       <Outlet />
       <Link className="floating-cart" to="/checkout">
         <span className="floating-cart-icon">🛍</span>
-        <span className="floating-cart-details"><strong>YOUR CART</strong><small>{count} items · ₦{(total / 100).toLocaleString('en-NG', { maximumFractionDigits: 0 })}</small></span>
+        <span className="floating-cart-details">
+          <strong>YOUR CART</strong>
+          <small>
+            {count} items · ₦
+            {(total / 100).toLocaleString("en-NG", {
+              maximumFractionDigits: 0,
+            })}
+          </small>
+        </span>
         <span className="floating-cart-arrow">→</span>
       </Link>
     </>
@@ -56,8 +64,18 @@ export function SiteLayout() {
 export function Footer() {
   return (
     <footer className="footer">
-      <div><img src="/images/nal-logo.jpg" alt="NAL logo" className="footer-logo" /><p>A lifestyle brand.</p></div>
-      <div><p>© 2026 NOTAM A LIFESTYLE</p><p>All rights reserved.</p></div>
+      <div>
+        <img
+          src="/images/nal-logo.jpg"
+          alt="NAL logo"
+          className="footer-logo"
+        />
+        {/* <p>A lifestyle brand.</p> */}
+      </div>
+      <div>
+        <p>© 2026 NOTAM A LIFESTYLE</p>
+        <p>All rights reserved.</p>
+      </div>
     </footer>
   );
 }
@@ -66,25 +84,79 @@ export function AdminLayout() {
   return (
     <div className={`admin-layout ${adminStyles.moduleAnchor}`}>
       <aside className="sidebar">
-        <div className="brand"><div className="brand-icon">N</div><div><h2>NAL</h2><span>NOTAM A LIFESTYLE</span></div></div>
+        <div className="brand">
+          <div className="brand-icon">N</div>
+          <div>
+            <h2>NAL</h2>
+            <span>NOTAM A LIFESTYLE</span>
+          </div>
+        </div>
         <p className="nav-label">MAIN MENU</p>
         <nav className="navigation">
-          <NavLink className="nav-link" to="/admin">▦ <span>Dashboard</span></NavLink>
-          <NavLink className="nav-link" to="/admin/products">◇ <span>Products</span></NavLink>
-          <NavLink className="nav-link" to="/admin/customers">♙ <span>Customers</span></NavLink>
-          <NavLink className="nav-link" to="/admin/orders">▤ <span>Orders</span></NavLink>
-          <NavLink className="nav-link" to="/admin/broadcasts">✉ <span>Broadcasts</span></NavLink>
-          <NavLink className="nav-link" to="/admin/analytics">▥ <span>Analytics</span></NavLink>
+          <NavLink className="nav-link" to="/admin">
+            ▦ <span>Dashboard</span>
+          </NavLink>
+          <NavLink className="nav-link" to="/admin/products">
+            ◇ <span>Products</span>
+          </NavLink>
+          <NavLink className="nav-link" to="/admin/customers">
+            ♙ <span>Customers</span>
+          </NavLink>
+          <NavLink className="nav-link" to="/admin/orders">
+            ▤ <span>Orders</span>
+          </NavLink>
+          <NavLink className="nav-link" to="/admin/broadcasts">
+            ✉ <span>Broadcasts</span>
+          </NavLink>
+          <NavLink className="nav-link" to="/admin/analytics">
+            ▥ <span>Analytics</span>
+          </NavLink>
         </nav>
         <p className="nav-label settings-label">PREFERENCES</p>
-        <nav className="navigation"><NavLink className="nav-link" to="/admin/settings">⚙ <span>Settings</span></NavLink></nav>
-        <div className="sidebar-bottom"><div className="admin-profile"><div className="avatar">A</div><div className="profile-info"><strong>Admin</strong><span>NAL Management</span></div></div></div>
+        <nav className="navigation">
+          <NavLink className="nav-link" to="/admin/settings">
+            ⚙ <span>Settings</span>
+          </NavLink>
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="admin-profile">
+            <div className="avatar">A</div>
+            <div className="profile-info">
+              <strong>Admin</strong>
+              <span>NAL Management</span>
+            </div>
+          </div>
+        </div>
       </aside>
       <main className="main-content">
-        <header className="topbar"><div className="topbar-left"><button className="menu-toggle" type="button">☰</button><div><h2>NAL Management</h2><p>ADMIN DASHBOARD</p></div></div><div className="topbar-right"><div className="topbar-admin"><div className="avatar">A</div><div><strong>Administrator</strong><span>Admin account</span></div></div></div></header>
-        <section className="dashboard-body"><Outlet /><footer className="admin-footer"><span>© 2026 NOTAM A LIFESTYLE. All rights reserved.</span><span>ADMINISTRATION PANEL</span></footer></section>
+        <header className="topbar">
+          <div className="topbar-left">
+            <button className="menu-toggle" type="button">
+              ☰
+            </button>
+            <div>
+              <h2>NAL Management</h2>
+              <p>ADMIN DASHBOARD</p>
+            </div>
+          </div>
+          <div className="topbar-right">
+            <div className="topbar-admin">
+              <div className="avatar">A</div>
+              <div>
+                <strong>Administrator</strong>
+                <span>Admin account</span>
+              </div>
+            </div>
+          </div>
+        </header>
+        <section className="dashboard-body">
+          <Outlet />
+          <footer className="admin-footer">
+            <span>© 2026 NOTAM A LIFESTYLE. All rights reserved.</span>
+            <span>ADMINISTRATION PANEL</span>
+          </footer>
+        </section>
       </main>
     </div>
   );
 }
-

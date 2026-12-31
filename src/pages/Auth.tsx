@@ -19,10 +19,10 @@ export function Login() {
     try {
       const user = await authApi.login({ email, password });
       dispatch(setUser(user));
+      const requestedPath = (location.state as { from?: string })?.from;
+      const hasAdminRole = user.roles?.includes("ADMIN") || user.role === "ADMIN";
       navigate(
-        user.role === "ADMIN"
-          ? "/admin"
-          : (location.state as { from?: string })?.from || "/account",
+        requestedPath || (hasAdminRole ? "/admin" : "/account"),
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in");
@@ -194,7 +194,7 @@ export function AdminLogin() {
     setError("");
     try {
       const user = await authApi.login({ email, password });
-      if (user.role !== "ADMIN") {
+      if (!(user.roles?.includes("ADMIN") || user.role === "ADMIN")) {
         setError("This account does not have administrator access.");
         return;
       }
